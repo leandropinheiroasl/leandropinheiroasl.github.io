@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Leandro Pinheiro — Apps, Sites e Automações sob medida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2f6fb; --surface:#ffffff; --surface2:#e8eff7; --ink:#0d1b2e; --muted:#4d6076;
+    --line:#d7e2ee; --accent:#0b5cad; --accent-ink:#ffffff; --accent-soft:#e1eefb;
+    --amber:#b96a00; --amber-soft:#fdf0dc; --navy:#0a2540; --navy-ink:#eef4fb;
+    --phone:#0d1b2e; --wa:#075e54; --wa-bg:#e7dfd3; --wa-bubble:#ffffff; --wa-me:#d9fdd3;
+    --shadow:0 18px 44px rgba(10,37,64,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#08111d; --surface:#101d2e; --surface2:#16273c; --ink:#ecf3fa; --muted:#9db2c7;
+      --line:#23374f; --accent:#5ea8f5; --accent-ink:#04182e; --accent-soft:#12304f;
+      --amber:#f2b04c; --amber-soft:#3a2c12; --navy:#061a30; --navy-ink:#eef4fb;
+      --phone:#05090d; --wa:#0b3d36; --wa-bg:#0b141a; --wa-bubble:#1f2c34; --wa-me:#005c4b;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;min-height:44px}
+  a{color:var(--accent)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.12;margin:0}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* ---------- hero ---------- */
+  .hero{background:radial-gradient(560px 320px at 88% -10%,rgba(28,109,217,.5),transparent 65%),
+    linear-gradient(150deg,#081c33,#0a2540 55%,#0b3d6e);
+    color:var(--navy-ink);padding:56px 0 64px;position:relative;overflow:hidden}
+  .circuit-art{position:absolute;top:0;right:0;width:min(600px,100%);height:auto;
+    z-index:0;pointer-events:none}
+  .hero .wrap{position:relative;z-index:1}
+  .hero .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.28);border-radius:999px;
+    padding:6px 14px;font-size:.85rem;font-weight:600}
+  .hero .dot{width:9px;height:9px;border-radius:50%;background:#4da3ff}
+  .hero h1{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:800;max-width:17ch;margin:22px 0 16px}
+  .hero h1 em{font-style:normal;color:#4da3ff}
+  .hero p.lead{font-size:clamp(1.02rem,2.4vw,1.22rem);color:#b9cadd;max-width:58ch;margin:0 0 28px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:13px 22px;font-weight:700;
+    text-decoration:none;border:1px solid transparent;min-height:48px}
+  .btn-solid{background:#1c6dd9;color:#ffffff}
+  .btn-ghost{border-color:rgba(255,255,255,.4);color:var(--navy-ink)}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;color:#b9cadd;font-size:.95rem}
+  .hero-points span::before{content:"✓ ";color:#4da3ff;font-weight:800}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  .sec-head{max-width:64ch;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(1.55rem,3.6vw,2.2rem);font-weight:800;margin-bottom:10px}
+  .sec-head p{color:var(--muted);margin:0;font-size:1.05rem}
+  .eyebrow{display:block;color:var(--accent);font-size:.8rem;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;margin-bottom:10px}
+  .alt{background:var(--surface)}
+
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .svc{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .alt .svc{background:var(--surface2);border-color:transparent}
+  .svc .ic{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;margin-bottom:14px}
+  .svc h3{font-size:1.08rem;margin-bottom:6px}
+  .svc p{margin:0;color:var(--muted);font-size:.96rem}
+
+  /* ---------- vitrine de projetos demonstrativos (arrastar) ---------- */
+  .showcase{padding:56px 0 8px;overflow:hidden}
+  .showcase .sec-head{margin-bottom:8px}
+  .drag-hint{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;
+    font-size:.95rem;margin:0 0 20px}
+  .drag-hint svg{flex:none}
+  .show-viewport{overflow-x:auto;overflow-y:hidden;cursor:grab;-webkit-user-select:none;user-select:none;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .show-viewport.dragging{cursor:grabbing}
+  .show-viewport::-webkit-scrollbar{display:none}
+  .show-track{display:flex;width:max-content;padding:6px 0 26px;
+    padding-left:max(20px,calc((100vw - 1120px)/2 + 20px))}
+  .work-card{flex:none;width:min(72vw,262px);aspect-ratio:3/4.55;margin-right:16px;border:0;border-radius:22px;
+    padding:24px 22px;color:#fff;text-align:left;display:flex;flex-direction:column;gap:10px;
+    box-shadow:var(--shadow);font-family:inherit;position:relative;overflow:hidden}
+  .work-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .wc-apps{background:linear-gradient(160deg,#0a2540,#0b5cad)}
+  .wc-sites{background:linear-gradient(160deg,#0b3d91,#1c6dd9)}
+  .wc-auto{background:linear-gradient(160deg,#123a6d,#0e7c9c)}
+  .wc-wa{background:linear-gradient(160deg,#0a2540,#075e54)}
+  .wc-sistemas{background:linear-gradient(160deg,#1b2a6b,#3b5bdb)}
+  .wc-ia{background:linear-gradient(160deg,#2b2a6e,#6d4fc2)}
+  .wc-vendas{background:linear-gradient(160deg,#0b5cad,#2f9e8f)}
+  .wc-sobmedida{background:linear-gradient(160deg,#0a2540,#155e9e)}
+  .wc-visual{flex:1;display:grid;place-items:center;min-height:148px;overflow:hidden}
+  .wc-title{font-family:"Sora",sans-serif;font-weight:800;font-size:1.45rem;line-height:1.15;display:block}
+  .wc-sub{color:rgba(255,255,255,.85);font-size:.94rem;line-height:1.45;display:block}
+  .wc-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;border:1.5px solid rgba(255,255,255,.65);
+    border-radius:999px;padding:7px 16px;font-weight:700;font-size:.88rem;background:rgba(255,255,255,.12)}
+  /* mini mockups dentro dos quadros */
+  .mock{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);border-radius:16px;
+    padding:13px;width:80%;display:grid;gap:7px}
+  .mock i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.55)}
+  .mock i.short{width:55%} .mock i.mid{width:75%}
+  .mock .bar{height:22px;border-radius:8px;background:rgba(255,255,255,.9)}
+  .mock-phone{width:46%;border-radius:24px;padding:18px 14px}
+  .mock-phone .bar{height:32px}
+  .mock-dots{display:flex;gap:6px}
+  .mock-dots i{width:10px;height:10px;border-radius:50%}
+  .mock-chat i{height:auto;padding:7px 11px;border-radius:12px;font-style:normal;font-size:.76rem;line-height:1.3;
+    background:rgba(255,255,255,.9);color:#0a2540;font-weight:600;width:82%}
+  .mock-chat i.me{justify-self:end;background:#bfe3ff}
+  .mock-flow{width:82%}
+  .mock-flow .node{display:flex;align-items:center;gap:10px}
+  .mock-flow .node b{flex:none;width:23px;height:23px;border-radius:50%;background:#fff;color:#0a2540;
+    display:grid;place-items:center;font-size:.82rem;font-family:"Sora",sans-serif}
+  .mock-flow .node i{flex:1}
+  .mock-chart{display:flex;align-items:flex-end;gap:9px;height:72px}
+  .mock-chart i{flex:1;height:40%;border-radius:6px 6px 0 0;background:rgba(255,255,255,.75)}
+  .mock-chart i:nth-child(2){height:65%} .mock-chart i:nth-child(3){height:52%}
+  .mock-chart i:nth-child(4){height:88%;background:#fff}
+
+  /* ---------- demos: abrem dentro da página (modal) ---------- */
+  body.modal-open{overflow:hidden}
+  .modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(4,20,40,.66);
+    display:flex;align-items:flex-end;justify-content:center;padding:0}
+  .modal-backdrop[hidden]{display:none}
+  .modal-sheet{background:var(--bg);width:100%;max-width:980px;max-height:94dvh;overflow-y:auto;
+    border-radius:26px 26px 0 0;box-shadow:var(--shadow);overscroll-behavior:contain;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  @media (min-width:760px){
+    .modal-backdrop{align-items:center;padding:28px}
+    .modal-sheet{border-radius:26px;max-height:92dvh}
+  }
+  .modal-head{position:sticky;top:0;z-index:2;background:var(--navy);color:var(--navy-ink);
+    display:flex;align-items:flex-start;gap:16px;padding:20px 22px}
+  .modal-head h2{font-size:clamp(1.25rem,3.4vw,1.7rem);font-weight:800}
+  .modal-head p{margin:4px 0 0;color:#b9cadd;font-size:.95rem}
+  .modal-close{margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;
+    font-size:1.25rem;line-height:1;display:grid;place-items:center}
+  .modal-body{padding:28px 22px 34px}
+  .want-btn{margin-top:18px;background:var(--accent);color:var(--accent-ink);border:0;
+    border-radius:12px;padding:14px 24px;font-weight:800;font-size:1rem}
+  .demo-panel{display:none}
+  .demo-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  .demo-panel.panel-wide.active{display:block}
+  .panel-wide .demo-copy{margin-bottom:22px}
+  .panel-wide .demo-copy p{max-width:68ch}
+  .project-frame{width:100%;height:min(78dvh,820px);border:0;display:block;background:#11100e}
+  .shots{position:relative}
+  .shots-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+  .shots-track::-webkit-scrollbar{display:none}
+  .shot{flex:0 0 min(82%,420px);scroll-snap-align:center;border-radius:20px;overflow:hidden;background:#11100e;color:#f5efe4;
+    border:1px solid #38332a;min-height:430px;padding:26px 24px;display:flex;flex-direction:column}
+  .shot .shot-tag{color:#f0c26b;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;margin:0 0 14px}
+  .shot h4{font-size:1.75rem;line-height:1.12;margin:0 0 12px}
+  .shot h4 em{color:#d9a441;font-style:normal}
+  .shot p{color:#b8ad99;margin:0 0 16px}
+  .shot .shot-btn{margin-top:auto;background:#d9a441;color:#1a1405;font-weight:800;border-radius:12px;padding:13px 18px;text-align:center}
+  .shot-row{display:flex;justify-content:space-between;gap:12px;background:#1b1915;border:1px solid #38332a;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .shot-row b{color:#f0c26b;white-space:nowrap}
+  .shot-row span{color:#b8ad99;display:block;font-size:.88rem}
+  .shot-team{display:grid;gap:10px}
+  .shot-person{display:flex;align-items:center;gap:13px;background:#1b1915;border:1px solid #38332a;border-radius:14px;padding:13px 15px}
+  .shot-avatar{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f0c26b,#d9a441);color:#1a1405;font-weight:900}
+  .shot-person span{color:#b8ad99;display:block;font-size:.88rem}
+  .shot-steps{display:grid;gap:10px;margin-top:4px}
+  .shot-step{display:flex;gap:11px;align-items:center;background:#1b1915;border:1px solid #38332a;border-radius:12px;padding:13px 15px}
+  .shot-step i{width:27px;height:27px;flex:none;border-radius:50%;display:grid;place-items:center;background:#d9a441;color:#1a1405;font-style:normal;font-weight:900}
+  .shots-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px}
+  .shots-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.15rem;cursor:pointer}
+  .shots-dots{display:flex;gap:7px}
+  .shots-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);display:block}
+  .shots-dots i.on{background:var(--accent)}
+  .panel-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:20px}
+  .open-project{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink);font-weight:800;
+    padding:14px 24px;border-radius:12px;font-size:1rem;font-family:inherit}
+  @media (max-width:820px){.demo-panel.active{grid-template-columns:1fr}}
+  .demo-copy h3{font-size:1.5rem;margin-bottom:10px}
+  .demo-copy p{color:var(--muted)}
+  .demo-copy ul{padding-left:20px;color:var(--muted)}
+  .demo-copy li{margin:6px 0}
+  .demo-badge{display:inline-block;background:var(--amber-soft);color:var(--amber);font-weight:700;
+    font-size:.8rem;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+  .try{font-weight:700;color:var(--accent)}
+
+  /* phone app demo */
+  .phone{max-width:340px;margin:0 auto;background:var(--phone);border-radius:38px;padding:12px;box-shadow:var(--shadow)}
+  .phone-screen{background:var(--surface);border-radius:28px;overflow:hidden;min-height:520px;display:flex;flex-direction:column}
+  .app-top{background:var(--navy);color:var(--navy-ink);padding:22px 20px 18px}
+  .app-top small{color:#9db9d9;font-weight:600}
+  .app-top .saldo{font-family:"Sora";font-size:1.9rem;font-weight:800}
+  .app-body{padding:16px;flex:1}
+  .app-body h4{margin:0 0 10px;font-size:.92rem}
+  .mov{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+  .mov b{white-space:nowrap}
+  .mov .neg{color:#c0392b} @media (prefers-color-scheme:dark){.mov .neg{color:#ff8a7a}}
+  .app-form{display:grid;grid-template-columns:1fr 92px;gap:8px;margin-top:14px}
+  .app-form input{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:11px 12px;min-height:44px;width:100%}
+  .app-form button{grid-column:1/-1;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;font-weight:700}
+
+  /* site demo */
+  .browser{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface)}
+  .browser-bar{display:flex;align-items:center;gap:8px;background:var(--surface2);padding:10px 14px}
+  .browser-bar i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block}
+  .browser-bar .url{flex:1;background:var(--surface);border-radius:8px;padding:6px 12px;font-size:.85rem;color:var(--muted);
+    font-family:"JetBrains Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .site-nav .logo{font-family:"Sora";font-weight:800;margin-right:auto}
+  .site-nav button{border:0;background:none;font-weight:600;padding:8px 12px;border-radius:8px;min-height:40px}
+  .site-nav button.on{background:var(--accent-soft);color:var(--accent)}
+  .site-page{padding:26px 22px 30px;min-height:300px}
+  .site-page h4{font-family:"Sora";font-size:1.55rem;margin:0 0 8px;line-height:1.2}
+  .site-page p{color:var(--muted);margin:0 0 16px}
+  .price-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+  .slots{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .slot{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;font-weight:700}
+  .slot.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .site-cta{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 22px;font-weight:700}
+  .ok-msg{margin-top:14px;background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:10px;padding:12px 16px;display:none}
+
+  /* automation demo */
+  .flow{display:grid;gap:0}
+  .flow-step{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:14px;padding:16px 18px;transition:border-color .3s,background .3s}
+  .flow-step .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;
+    font-weight:800;font-family:"Sora"}
+  .flow-step b{display:block}
+  .flow-step small{color:var(--muted)}
+  .flow-step.running{border-color:var(--amber);background:var(--amber-soft)}
+  .flow-step.done{border-color:var(--accent)}
+  .flow-step.done .n{background:var(--accent);color:var(--accent-ink)}
+  .flow-arrow{text-align:center;color:var(--muted);font-size:1.1rem;line-height:1.4}
+  .run-btn{margin-top:18px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;
+    padding:14px 26px;font-weight:800;font-size:1rem;width:100%}
+  .run-btn:disabled{opacity:.55;cursor:wait}
+  .log{margin-top:16px;background:var(--navy);color:#bcd7f5;border-radius:14px;padding:16px 18px;
+    font-family:"JetBrains Mono",monospace;font-size:.86rem;min-height:118px;white-space:pre-wrap;word-break:break-word}
+
+  /* whatsapp demo */
+  .wa{max-width:360px;margin:0 auto;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .wa-top{background:var(--wa);color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center}
+  .wa-top .avatar{width:42px;height:42px;border-radius:50%;background:#25d366;color:#06351f;display:grid;place-items:center;
+    font-family:"Sora";font-weight:800}
+  .wa-top b{display:block;line-height:1.2}
+  .wa-top small{opacity:.85}
+  .wa-chat{background:var(--wa-bg);padding:18px 14px;min-height:330px;display:flex;flex-direction:column;gap:9px}
+  .bubble{max-width:85%;padding:10px 14px;border-radius:12px;font-size:.95rem;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  .bubble.bot{background:var(--wa-bubble);align-self:flex-start;border-top-left-radius:2px}
+  .bubble.me{background:var(--wa-me);align-self:flex-end;border-top-right-radius:2px}
+  .wa-quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--surface)}
+  .wa-quick button{border:1.5px solid var(--accent);color:var(--accent);background:none;border-radius:999px;
+    padding:9px 16px;font-weight:700}
+  .wa-quick button:disabled{opacity:.45}
+
+  /* sistema de controle demo */
+  .dash{background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:20px}
+  .dash-top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;margin-bottom:8px}
+  .dash-top small{display:block;color:var(--muted);font-weight:600}
+  .dash-top b{font-family:"Sora",sans-serif;font-size:1.45rem}
+  .stock-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .stock-row .info{flex:1;min-width:0}
+  .stock-row .info b{display:block}
+  .stock-row .info small{color:var(--muted)}
+  .stock-row .low{color:#c0392b;font-weight:700}
+  @media (prefers-color-scheme:dark){.stock-row .low{color:#ff8a7a}}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:40px;height:40px;min-height:40px;border-radius:10px;border:1.5px solid var(--line);
+    background:var(--bg);font-weight:800;font-size:1.1rem}
+  .qty output{min-width:2ch;text-align:center;font-weight:800;font-family:"Sora",sans-serif}
+  /* página de vendas demo */
+  .sales-hero{background:linear-gradient(155deg,#0b5cad,#2f9e8f);color:#fff;padding:30px 24px}
+  .sales-hero h4{font-family:"Sora",sans-serif;font-size:1.6rem;line-height:1.18;margin:0 0 8px}
+  .sales-hero p{color:rgba(255,255,255,.9);margin:0 0 18px}
+  .sales-price{font-family:"Sora",sans-serif;font-weight:800;font-size:1.5rem}
+  .sales-price small{font-size:.85rem;font-weight:600;opacity:.85}
+  .sales-body{padding:22px 24px 28px}
+  .sales-body ul{padding-left:20px;color:var(--muted);margin:0 0 18px}
+  .sales-body li{margin:6px 0}
+  /* IA demo */
+  .ia-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:20px}
+  .ia-opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .ia-opts button{border:1.5px solid var(--accent);color:var(--accent);background:none;
+    border-radius:999px;padding:9px 16px;font-weight:700}
+  .ia-out{background:var(--accent-soft);border-radius:14px;padding:18px;min-height:150px;
+    white-space:pre-wrap;line-height:1.6}
+  /* sob medida demo */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+  .chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;
+    padding:9px 16px;font-weight:700}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .concept{background:var(--navy);color:var(--navy-ink);border-radius:18px;padding:22px}
+  .concept h4{font-family:"Sora",sans-serif;margin:0 0 6px;font-size:1.2rem}
+  .concept p{margin:0 0 12px;color:#b9cadd}
+  .concept ul{padding-left:20px;margin:0}
+  .concept li{margin:6px 0}
+
+  /* ---------- process / audience ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;counter-reset:step}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .step .num{font-family:"Sora";font-weight:800;font-size:1.6rem;color:var(--accent)}
+  .step h3{font-size:1.02rem;margin:8px 0 6px}
+  .step p{margin:0;color:var(--muted);font-size:.94rem}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:720px){.two{grid-template-columns:1fr}}
+  .audience{border-radius:18px;padding:28px;background:var(--navy);color:var(--navy-ink)}
+  .audience.light{background:var(--accent-soft);color:var(--ink)}
+  .audience h3{font-size:1.3rem;margin-bottom:10px}
+  .audience p{margin:0;opacity:.88}
+  .audience ul{padding-left:20px;margin:14px 0 0;opacity:.92}
+  .audience li{margin:6px 0}
+
+  /* ---------- briefing ---------- */
+  .brief{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  @media (max-width:820px){.brief{grid-template-columns:1fr}}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;margin-bottom:7px}
+  .field select,.field textarea,.field input{width:100%;border:1.5px solid var(--line);background:var(--surface);
+    border-radius:12px;padding:12px 14px;min-height:48px}
+  .field textarea{min-height:110px;resize:vertical}
+  .brief-out{background:var(--navy);color:#d7e6f5;border-radius:16px;padding:22px;white-space:pre-wrap;
+    font-size:.97rem;min-height:220px;word-break:break-word}
+  .copy-btn{margin-top:14px;background:#1c6dd9;color:#ffffff;border:0;border-radius:12px;padding:14px 24px;font-weight:800;width:100%}
+
+  details{border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:12px;background:var(--surface)}
+  summary{font-weight:700;cursor:pointer;padding:14px 0;min-height:44px}
+  details p{color:var(--muted);margin:0 0 16px}
+
+  footer{background:var(--navy);color:#b9cadd;padding:44px 0}
+  footer .big{font-family:"Sora";font-size:clamp(1.4rem,3.4vw,2rem);font-weight:800;color:var(--navy-ink);max-width:24ch;margin-bottom:12px}
+  footer p{max-width:58ch}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="circuit-art" viewBox="0 0 600 340" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#4da3ff" stroke-width="1.6" opacity=".55">
+      <path d="M600 40 H470 L430 80 H350"/><path d="M600 110 H520 L480 150 H410"/>
+      <path d="M600 190 H500 L455 235 H380"/><path d="M600 270 H480 L440 310 H370"/>
+      <path d="M540 0 V70 L500 110"/><path d="M450 340 V270 L410 230"/>
+    </g>
+    <g fill="#8fc6ff">
+      <circle cx="350" cy="80" r="4"/><circle cx="410" cy="150" r="4"/><circle cx="380" cy="235" r="4"/>
+      <circle cx="370" cy="310" r="4"/><circle cx="500" cy="110" r="3.5"/><circle cx="410" cy="230" r="3.5"/>
+      <circle cx="470" cy="40" r="3"/><circle cx="520" cy="110" r="3"/><circle cx="500" cy="190" r="3"/>
+    </g>
+    <g fill="none" stroke="#4da3ff" opacity=".35">
+      <circle cx="350" cy="80" r="10"/><circle cx="410" cy="150" r="10"/><circle cx="380" cy="235" r="10"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <p style="margin:0 0 14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem">Leandro Pinheiro</p>
+    <span class="tag"><span class="dot"></span> Disponível para novos projetos</span>
+    <h1>Transformo sua ideia em <em>app, site ou automação</em> pronta para usar.</h1>
+    <p class="lead">Você apresenta o problema ou a ideia. Eu analiso a sua necessidade, proponho a solução mais adequada e desenvolvo um sistema sob medida para o seu negócio ou para a sua rotina. Desenvolvo aplicativos de diferentes tipos: financeiro, agendamento, controle, estudos, catálogo, delivery e outras soluções conforme o seu objetivo.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#trabalhos">Ver projetos demonstrativos</a>
+      <a class="btn btn-ghost" href="#pedido">Descrever meu projeto</a>
+    </div>
+    <div class="hero-points">
+      <span>Protótipo para aprovação antes do fechamento</span>
+      <span>Testes realizados antes da entrega</span>
+      <span>Orientação clara de uso</span>
+      <span>Correção de bugs prevista na proposta</span>
+    </div>
+  </div>
+</header>
+
+<section class="showcase" id="trabalhos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Portfólio demonstrativo</span>
+      <h2>Conheça algumas soluções que posso desenvolver para você</h2>
+      <p>Aplicativos, sites, automações e sistemas criados para apresentar, na prática, o tipo de solução que pode ser desenvolvido para a sua necessidade. Selecione um projeto e teste a demonstração interativa.</p>
+    </div>
+    <p class="drag-hint">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12H3m0 0 3-3M3 12l3 3M16 12h5m0 0-3-3m3 3-3 3"/></svg>
+      Arraste para o lado e selecione um projeto para abrir a demonstração
+    </p>
+  </div>
+  <div class="show-viewport" id="show-viewport">
+    <div class="show-track" id="show-track">
+      <button type="button" class="work-card wc-apps" data-demo="app">
+        <span class="wc-visual"><span class="mock mock-phone"><span class="bar"></span><i></i><i class="mid"></i><i class="short"></i></span></span>
+        <span class="wc-title">Aplicativos sob medida</span>
+        <span class="wc-sub">Soluções para finanças, agendamento, controle, estudos, catálogo e outras necessidades</span>
+        <span class="wc-pill">Ver demonstração</span>
+      </button>
+      <button type="button" class="work-card wc-sites" data-demo="site">
+        <span class="wc-visual"><span class="mock"><span class="mock-dots"><i></i><i></i><i></i></span><span class="bar"></span><i class="mid"></i><i class="short"></i></span></span>
+        <span class="wc-title">Sites profissionais</span>
+        <span class="wc-sub">Site completo de barbearia, com serviços, equipe e agendamento pelo celular</span>
+        <span class="wc-pill">Ver demonstração</span>
+      </button>
+      <button type="button" class="work-card wc-auto" data-demo="auto">
+        <span class="wc-visual"><span class="mock mock-flow"><span class="node"><b>1</b><i></i></span><span class="node"><b>2</b><i class="mid"></i></span><span class="node"><b>3</b><i class="short"></i></span></span></span>
+        <span class="wc-title">Automações</span>
+        <span class="wc-sub">Processos repetitivos automatizados: pedidos, planilhas, lembretes e relatórios</span>
+        <span class="wc-pill">Ver demonstração</span>
+      </button>
+      <button type="button" class="work-card wc-wa" data-demo="wa">
+        <span class="wc-visual"><span class="mock mock-chat"><i>Olá! Como posso ajudar?</i><i class="me">Quero agendar</i><i>Agendado! ✅</i></span></span>
+        <span class="wc-title">Atendimento pelo WhatsApp</span>
+        <span class="wc-sub">Atendimento imediato, com informações, preços e agendamento pelo WhatsApp</span>
+        <span class="wc-pill">Ver demonstração</span>
+      </button>
+      <button type="button" class="work-card wc-sistemas" data-demo="sistemas">
+        <span class="wc-visual"><span class="mock"><span class="mock-chart"><i></i><i></i><i></i><i></i></span><i class="short"></i></span></span>
+        <span class="wc-title">Sistemas de controle</span>
+        <span class="wc-sub">Estoque, pedidos, clientes e financeiro organizados em um único lugar</span>
+        <span class="wc-pill">Ver demonstração</span>
+      </button>
+      <button type="button" class="work-card wc-vendas" data-demo="vendas">
+        <span class="wc-visual"><span class="mock"><span class="bar"></span><i></i><i class="mid"></i><span class="bar" style="width:60%"></span></span></span>
+        <span class="wc-title">Páginas de vendas</span>
+        <span class="wc-sub">Páginas profissionais para apresentar e divulgar produtos, serviços e trabalhos</span>
+        <span class="wc-pill">Ver demonstração</span>
+      </button>
+      <button type="button" class="work-card wc-ia" data-demo="ia">
+        <span class="wc-visual"><span class="mock mock-chat"><i>Preciso de ajuda com…</i><i class="me">Deixa comigo ✨</i><i class="short"></i></span></span>
+        <span class="wc-title">Inteligência artificial aplicada</span>
+        <span class="wc-sub">Inteligência artificial para conteúdo, atendimento e organização do trabalho</span>
+        <span class="wc-pill">Ver demonstração</span>
+      </button>
+      <button type="button" class="work-card wc-sobmedida" data-demo="sobmedida">
+        <span class="wc-visual"><span class="mock mock-phone"><i class="short"></i><span class="bar"></span><i></i><i class="mid"></i></span></span>
+        <span class="wc-title">Solução sob medida</span>
+        <span class="wc-sub">Um projeto com necessidades específicas, planejado e desenvolvido conforme o seu objetivo</span>
+        <span class="wc-pill">Ver demonstração</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Serviços</span>
+      <h2>Soluções que posso desenvolver para você</h2>
+      <p>Tecnologia aplicada a necessidades reais: economizar tempo, organizar processos, atender melhor e apoiar o crescimento do seu negócio ou da sua rotina.</p>
+    </div>
+    <div class="services">
+      <article class="svc">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+        <h3>Apps sob medida — de todo tipo</h3>
+        <p>Desenvolvo aplicativos de diferentes tipos, conforme a sua necessidade: financeiro, agendamento, controle de estoque, estudos, catálogo, delivery, repertório e rotina. Quando necessário, com cadastro, login, funcionamento offline e sincronização entre aparelhos.</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
+        <h3>Sites e páginas</h3>
+        <p>Portfólio, página de vendas ou divulgação do seu negócio, com apresentação profissional no celular e fácil de compartilhar.</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
+        <h3>Automações</h3>
+        <p>Processos repetitivos automatizados: planilhas, lembretes, relatórios e postagens programadas.</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+        <h3>Automação no WhatsApp</h3>
+        <p>Atendimento imediato, com preços, agendamento de horários e respostas sem deixar o cliente aguardando.</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></div>
+        <h3>Sistemas de controle</h3>
+        <p>Estoque, pedidos, agenda, clientes e financeiro organizados em um único lugar, conforme a sua rotina.</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></div>
+        <h3>IA aplicada ao seu trabalho</h3>
+        <p>Inteligência artificial para conteúdo, atendimento e organização, sem complicação e sem promessas milagrosas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Demonstrações: abrem aqui mesmo, por cima da página, ao apertar num quadro -->
+<div class="modal-backdrop" id="demo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div>
+        <h2 id="demo-modal-title">Demonstração</h2>
+        <p id="demo-modal-sub">Projeto demonstrativo criado para apresentar a solução. Explore e teste as funções.</p>
+      </div>
+      <button type="button" class="modal-close" id="demo-close" aria-label="Fechar demonstração">✕</button>
+    </div>
+    <div class="modal-body">
+
+    <!-- APP DEMO -->
+    <div class="demo-panel" id="panel-app">
+      <div class="demo-copy">
+        <span class="demo-badge">Demonstração interativa</span>
+        <h3>App de controle financeiro</h3>
+        <p>Esta é uma demonstração: desenvolvo aplicativos de diferentes tipos, como financeiro, agendamento, controle, estudos e catálogo, conforme a sua necessidade. Neste exemplo, um aplicativo simples para acompanhar as finanças sem depender de planilhas complicadas.</p>
+        <ul>
+          <li>Saldo atualizado na hora a cada lançamento</li>
+          <li>Histórico organizado e fácil de ler</li>
+          <li>No projeto real: login, uso offline e sincronização entre celulares</li>
+        </ul>
+        <p class="try">Experimente: lance um gasto na demonstração e veja o saldo ser atualizado.</p>
+        <button type="button" class="want-btn" data-brief="Um aplicativo">Quero uma solução como esta</button>
+      </div>
+      <div class="phone" aria-label="Demonstração de aplicativo de controle financeiro">
+        <div class="phone-screen">
+          <div class="app-top">
+            <small>Meu Controle · saldo do mês</small>
+            <div class="saldo" id="saldo">R$ 1.850,00</div>
+          </div>
+          <div class="app-body">
+            <h4>Movimentações recentes</h4>
+            <div id="movs">
+              <div class="mov"><span>Salário</span><b>R$ 2.400,00</b></div>
+              <div class="mov"><span>Mercado</span><b class="neg">− R$ 320,00</b></div>
+              <div class="mov"><span>Combustível</span><b class="neg">− R$ 150,00</b></div>
+              <div class="mov"><span>Internet</span><b class="neg">− R$ 80,00</b></div>
+            </div>
+            <form class="app-form" id="app-form">
+              <input id="mov-desc" type="text" placeholder="Ex.: Farmácia" aria-label="Descrição do gasto" maxlength="28">
+              <input id="mov-valor" type="number" placeholder="R$" aria-label="Valor do gasto" min="1" step="0.01">
+              <button type="submit">Lançar gasto</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SITE DEMO -->
+    <div class="demo-panel panel-wide" id="panel-site">
+      <div class="demo-copy">
+        <span class="demo-badge">Demonstração interativa</span>
+        <h3>Corte Fino Barbearia — site com agendamento</h3>
+        <p>Desenvolvi um site completo para uma barbearia receber clientes: serviços e preços claros, fotos da equipe, escolha de mais de um serviço com tempo e valor somados, agenda guiada por profissional, dia e horário, conta para guardar o agendamento e opção de continuar como visitante.</p>
+        <p class="try">Passe as imagens para o lado para conhecer as telas. Depois, teste o site completo em tela cheia.</p>
+      </div>
+      <div class="shots" aria-label="Imagens do site Corte Fino">
+        <div class="shots-track" id="corte-fino-shots">
+          <article class="shot">
+            <p class="shot-tag">✂ Corte Fino Barbearia</p>
+            <h4>Horário marcado, <em>sem espera</em> e sem fila.</h4>
+            <p>Escolha o serviço, o profissional e o horário que funciona para você.</p>
+            <div class="shot-btn">Agendar meu horário</div>
+          </article>
+          <article class="shot">
+            <p class="shot-tag">Serviços e preços</p>
+            <h4>Preço fechado, sem surpresa.</h4>
+            <div class="shot-row"><div>Corte clássico<span>40 min</span></div><b>R$ 45</b></div>
+            <div class="shot-row"><div>Barba desenhada<span>30 min</span></div><b>R$ 35</b></div>
+            <div class="shot-row"><div>Degradê navalhado<span>50 min</span></div><b>R$ 55</b></div>
+            <p>Pode escolher mais de um serviço: o site soma preço e tempo.</p>
+          </article>
+          <article class="shot">
+            <p class="shot-tag">Quem vai te atender</p>
+            <h4>Equipe com foto e especialidade.</h4>
+            <div class="shot-team">
+              <div class="shot-person"><span class="shot-avatar">RC</span><div><strong>Rafael Costa</strong><span>Especialista em degradê · ★ 4,9</span></div></div>
+              <div class="shot-person"><span class="shot-avatar">DA</span><div><strong>Diego Almeida</strong><span>Cortes clássicos e barba · ★ 4,8</span></div></div>
+              <div class="shot-person"><span class="shot-avatar">MV</span><div><strong>Marcos Vieira</strong><span>Navalha e desenhos · ★ 5,0</span></div></div>
+            </div>
+          </article>
+          <article class="shot">
+            <p class="shot-tag">Agendamento guiado</p>
+            <h4>Um passo de cada vez.</h4>
+            <div class="shot-steps">
+              <div class="shot-step"><i>1</i> Escolha os serviços</div>
+              <div class="shot-step"><i>2</i> Escolha o profissional</div>
+              <div class="shot-step"><i>3</i> Dia e horário livres</div>
+              <div class="shot-step"><i>4</i> Confirme e guarde na conta</div>
+            </div>
+            <p style="margin-top:16px">Cancelar também é pelo site, com confirmação antes.</p>
+          </article>
+        </div>
+        <div class="shots-nav">
+          <button type="button" class="shots-arrow" id="shots-prev" aria-label="Imagem anterior">‹</button>
+          <span class="shots-dots" id="shots-dots"><i class="on"></i><i></i><i></i><i></i></span>
+          <button type="button" class="shots-arrow" id="shots-next" aria-label="Próxima imagem">›</button>
+        </div>
+      </div>
+      <div class="panel-actions">
+        <a class="open-project" href="corte-fino/">Testar o site completo</a>
+        <button type="button" class="want-btn" data-brief="Um site ou página">Quero uma solução como esta</button>
+      </div>
+    </div>
+
+    <!-- AUTOMATION DEMO -->
+    <div class="demo-panel" id="panel-auto">
+      <div class="demo-copy">
+        <span class="demo-badge">Demonstração interativa</span>
+        <h3>Automação de pedidos e estoque</h3>
+        <p>Tarefas repetitivas, como copiar informações de um lugar para outro todos os dias, podem ser automatizadas com rapidez e sem erros de digitação.</p>
+        <ul>
+          <li>Pedido novo entra e já cai na planilha</li>
+          <li>Estoque baixa automaticamente</li>
+          <li>Relatório do dia pronto no seu e-mail</li>
+        </ul>
+        <p class="try">Experimente: selecione o botão e acompanhe a automação em funcionamento.</p>
+        <button type="button" class="want-btn" data-brief="Uma automação">Quero uma solução como esta</button>
+      </div>
+      <div>
+        <div class="flow" id="flow">
+          <div class="flow-step"><span class="n">1</span><div><b>Novo pedido recebido</b><small>Cliente compra pelo site ou WhatsApp</small></div></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step"><span class="n">2</span><div><b>Registra na planilha</b><small>Nome, produto, valor e endereço — sem digitar nada</small></div></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step"><span class="n">3</span><div><b>Baixa o estoque</b><small>E avisa se algum item estiver acabando</small></div></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step"><span class="n">4</span><div><b>Envia o relatório do dia</b><small>Total vendido, pedidos e itens em falta</small></div></div>
+        </div>
+        <button type="button" class="run-btn" id="run-auto">▶ Executar simulação</button>
+        <div class="log" id="auto-log" aria-live="polite">Aguardando execução…</div>
+      </div>
+    </div>
+
+    <!-- WHATSAPP DEMO -->
+    <div class="demo-panel" id="panel-wa">
+      <div class="demo-copy">
+        <span class="demo-badge">Demonstração interativa</span>
+        <h3>Atendimento automático no WhatsApp</h3>
+        <p>Seu cliente envia uma mensagem e recebe atendimento imediato, mesmo fora do horário comercial. O sistema responde, apresenta preços e realiza o agendamento.</p>
+        <ul>
+          <li>Resposta imediata, sem deixar o cliente aguardando</li>
+          <li>Agendamento confirmado na conversa</li>
+          <li>Você só entra quando realmente precisa</li>
+        </ul>
+        <p class="try">Experimente: selecione as opções abaixo da conversa, como um cliente faria.</p>
+        <button type="button" class="want-btn" data-brief="Automação para WhatsApp">Quero uma solução como esta</button>
+      </div>
+      <div class="wa" aria-label="Demonstração de atendimento automático no WhatsApp">
+        <div class="wa-top">
+          <span class="avatar">CF</span>
+          <div><b>Corte Fino Barbearia</b><small>online · responde na hora</small></div>
+        </div>
+        <div class="wa-chat" id="wa-chat">
+          <div class="bubble bot">Olá! 👋 Sou o assistente da Corte Fino. Como posso ajudar você hoje?</div>
+        </div>
+        <div class="wa-quick" id="wa-quick">
+          <button type="button" data-wa="agendar">Quero agendar</button>
+          <button type="button" data-wa="precos">Ver preços</button>
+          <button type="button" data-wa="horario">Horário de funcionamento</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SISTEMAS DEMO -->
+    <div class="demo-panel" id="panel-sistemas">
+      <div class="demo-copy">
+        <span class="demo-badge">Demonstração interativa</span>
+        <h3>Gestão de estoque clara e atualizada</h3>
+        <p>Um painel simples para acompanhar os itens disponíveis, identificar o que está acabando e consultar o valor total do estoque, atualizado a cada entrada e saída.</p>
+        <ul>
+          <li>Quantidade e valor total sempre em dia</li>
+          <li>Aviso visual quando um item está acabando</li>
+          <li>No projeto real: clientes, pedidos e financeiro no mesmo lugar</li>
+        </ul>
+        <p class="try">Experimente: use os botões + e − e veja o total e os avisos serem atualizados.</p>
+        <button type="button" class="want-btn" data-brief="Um sistema de controle">Quero uma solução como esta</button>
+      </div>
+      <div class="dash" aria-label="Demonstração de sistema de controle de estoque">
+        <div class="dash-top">
+          <div><small>Itens em estoque</small><b id="stock-total">0</b></div>
+          <div><small>Valor em estoque</small><b id="stock-value">R$ 0,00</b></div>
+        </div>
+        <div id="stock-list"></div>
+      </div>
+    </div>
+
+    <!-- VENDAS DEMO -->
+    <div class="demo-panel" id="panel-vendas">
+      <div class="demo-copy">
+        <span class="demo-badge">Demonstração interativa</span>
+        <h3>Página de vendas profissional e objetiva</h3>
+        <p>Uma página com um objetivo claro: apresentar o valor do seu produto ou serviço e conduzir o visitante à compra ou ao contato.</p>
+        <ul>
+          <li>Mensagem principal clara logo no início da página</li>
+          <li>Benefícios e preço visíveis no celular</li>
+          <li>Botão direto para comprar ou chamar no WhatsApp</li>
+        </ul>
+        <p class="try">Experimente: selecione o botão de compra na página de demonstração.</p>
+        <button type="button" class="want-btn" data-brief="Um site ou página">Quero uma solução como esta</button>
+      </div>
+      <div class="browser" aria-label="Demonstração de página de vendas">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="url">marmitasdacasa.com.br</span></div>
+        <div class="sales-hero">
+          <h4>Marmita caseira toda semana, sem você cozinhar.</h4>
+          <p>Cardápio novo toda segunda, entregue na sua porta. Comida de verdade, preço de mercado.</p>
+          <span class="sales-price">R$ 149 <small>/ semana · 10 marmitas</small></span>
+        </div>
+        <div class="sales-body">
+          <ul>
+            <li>✓ Ingredientes frescos, tempero caseiro</li>
+            <li>✓ Opções fit, tradicional e vegetariana</li>
+            <li>✓ Cancele quando quiser, sem multa</li>
+          </ul>
+          <button type="button" class="site-cta" id="sales-buy">Quero assinar</button>
+          <div class="ok-msg" id="sales-ok" role="status"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IA DEMO -->
+    <div class="demo-panel" id="panel-ia">
+      <div class="demo-copy">
+        <span class="demo-badge">Demonstração interativa</span>
+        <h3>Inteligência artificial aplicada ao seu negócio</h3>
+        <p>Inteligência artificial aplicada à rotina de trabalho: elaboração de textos, atendimento a clientes e organização de tarefas, sempre com a sua aprovação antes do uso.</p>
+        <ul>
+          <li>Legendas e textos de divulgação prontos</li>
+          <li>Respostas educadas para clientes difíceis</li>
+          <li>Listas e ideias organizadas a partir de um pedido simples</li>
+        </ul>
+        <p class="try">Experimente: escolha uma tarefa e veja o resultado gerado.</p>
+        <button type="button" class="want-btn" data-brief="Ainda não sei — preciso de ajuda para definir a solução">Quero uma solução como esta</button>
+      </div>
+      <div class="ia-box" aria-label="Demonstração de inteligência artificial aplicada">
+        <div class="ia-opts" id="ia-opts">
+          <button type="button" data-ia="legenda">✍️ Escrever legenda de post</button>
+          <button type="button" data-ia="resposta">💬 Responder cliente</button>
+          <button type="button" data-ia="ideias">💡 Ideias para vender mais</button>
+        </div>
+        <div class="ia-out" id="ia-out" aria-live="polite">Escolha uma tarefa acima e veja o resultado aqui.</div>
+      </div>
+    </div>
+
+    <!-- SOB MEDIDA DEMO -->
+    <div class="demo-panel" id="panel-sobmedida">
+      <div class="demo-copy">
+        <span class="demo-badge">Demonstração interativa</span>
+        <h3>Solução planejada conforme a sua necessidade</h3>
+        <p>Nem todo projeto se encaixa em um modelo pronto. Nesta demonstração, você descreve o que imagina. O processo começa da mesma forma: compreender a sua necessidade antes de desenvolver a solução.</p>
+        <ul>
+          <li>Você apresenta o problema ou a ideia, e eu proponho a solução</li>
+          <li>Protótipo para avaliação e aprovação antes do fechamento</li>
+          <li>Funciona para negócio ou para uso pessoal</li>
+        </ul>
+        <p class="try">Experimente: escolha uma área e uma necessidade.</p>
+        <button type="button" class="want-btn" data-brief="Um aplicativo">Quero uma solução como esta</button>
+      </div>
+      <div aria-label="Montador de ideia de aplicativo sob medida">
+        <b>É para qual área?</b>
+        <div class="chips" id="idea-area">
+          <button type="button" class="chip on" data-area="meu negócio">Meu negócio</button>
+          <button type="button" class="chip" data-area="minha rotina pessoal">Minha rotina</button>
+          <button type="button" class="chip" data-area="meus estudos">Meus estudos</button>
+          <button type="button" class="chip" data-area="meu hobby">Meu hobby</button>
+        </div>
+        <b>O que você mais precisa?</b>
+        <div class="chips" id="idea-need">
+          <button type="button" class="chip on" data-need="organizar tudo num lugar só">Organizar</button>
+          <button type="button" class="chip" data-need="não esquecer de nada importante">Não esquecer</button>
+          <button type="button" class="chip" data-need="atender e vender melhor">Vender melhor</button>
+          <button type="button" class="chip" data-need="ganhar tempo nas tarefas repetidas">Ganhar tempo</button>
+        </div>
+        <div class="concept" id="idea-out" aria-live="polite"></div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Processo de trabalho</span>
+      <h2>Como funciona o desenvolvimento do seu projeto</h2>
+      <p>Um processo claro e profissional, do primeiro contato à entrega. Você acompanha cada etapa e sabe exatamente em que ponto o projeto está.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Você apresenta o problema ou a ideia</h3><p>Uma conversa inicial, sem compromisso, para compreender o que você precisa resolver ou desenvolver.</p></div>
+      <div class="step"><span class="num">2</span><h3>Proposta e protótipo</h3><p>Você recebe uma proposta detalhada e um protótipo navegável para avaliar e aprovar antes de qualquer compromisso.</p></div>
+      <div class="step"><span class="num">3</span><h3>Desenvolvimento e testes</h3><p>A solução é desenvolvida, testada com cuidado e corrigida antes da entrega.</p></div>
+      <div class="step"><span class="num">4</span><h3>Entrega orientada</h3><p>Você recebe a solução funcionando, com orientações claras de uso no dia a dia.</p></div>
+      <div class="step"><span class="num">5</span><h3>Suporte definido em proposta</h3><p>Correção de bugs e ajustes são definidos desde o início, sem surpresas após a entrega.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Para quem é</span>
+      <h2>Soluções para negócios e projetos pessoais</h2>
+      <p>Você não precisa ter uma grande empresa. Se existe um problema, uma ideia ou uma tarefa que consome o seu tempo, é possível desenvolver uma solução adequada à sua realidade.</p>
+    </div>
+    <div class="two">
+      <div class="audience">
+        <h3>Para o seu negócio</h3>
+        <p>Mais organização, atendimento eficiente e menos tempo gasto em tarefas operacionais.</p>
+        <ul>
+          <li>Site ou página profissional para apresentar seus produtos e serviços</li>
+          <li>Atendimento e agendamento automatizados pelo WhatsApp</li>
+          <li>Controle de pedidos, estoque e clientes</li>
+          <li>Automações para reduzir o trabalho repetitivo</li>
+        </ul>
+      </div>
+      <div class="audience light">
+        <h3>Para projetos pessoais</h3>
+        <p>Também desenvolvo soluções para uso pessoal, organização da rotina e projetos próprios.</p>
+        <ul>
+          <li>Aplicativo para organizar finanças, estudos ou rotina</li>
+          <li>Sistema próprio para o seu trabalho ou atividade pessoal</li>
+          <li>Ferramenta sob medida para uma ideia específica</li>
+          <li>Organização para aproveitar melhor o seu tempo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="pedido">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Solicitação de proposta</span>
+      <h2>Descreva o seu projeto</h2>
+      <p>Preencha as informações abaixo e gere um resumo pronto para enviar. Se ainda não souber exatamente o que precisa, descreva o problema com as suas palavras: eu ajudo a transformar a sua necessidade em uma solução.</p>
+    </div>
+    <div class="brief">
+      <form id="brief-form">
+        <div class="field">
+          <label for="b-tipo">Que tipo de solução você procura?</label>
+          <select id="b-tipo">
+            <option>Um aplicativo</option>
+            <option>Um site ou página</option>
+            <option>Uma automação</option>
+            <option>Automação para WhatsApp</option>
+            <option>Um sistema de controle</option>
+            <option>Ainda não sei — preciso de ajuda para definir a solução</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="b-problema">Qual problema ou ideia você deseja resolver?</label>
+          <textarea id="b-problema" placeholder="Ex.: Perco muito tempo respondendo as mesmas perguntas no WhatsApp e queria automatizar o agendamento da minha loja…"></textarea>
+        </div>
+        <div class="field">
+          <label for="b-quem">A solução é para o seu negócio ou para uso pessoal?</label>
+          <select id="b-quem">
+            <option>Para o meu negócio</option>
+            <option>Para mim, uso pessoal</option>
+            <option>Para os dois</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="b-prazo">Você tem algum prazo em mente?</label>
+          <select id="b-prazo">
+            <option>Sem urgência, priorizando a qualidade</option>
+            <option>Nas próximas semanas</option>
+            <option>Com urgência</option>
+          </select>
+        </div>
+      </form>
+      <div>
+        <div class="brief-out" id="brief-out" aria-live="polite"></div>
+        <button type="button" class="copy-btn" id="copy-brief">Copiar solicitação</button>
+        <p style="color:var(--muted);font-size:.92rem;margin:12px 0 0">Copie o texto e envie pela conversa em que você recebeu este portfólio. Retornarei com os próximos passos e, quando fizer sentido, um protótipo para a sua avaliação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <details>
+      <summary>Não tenho conhecimento de tecnologia. Posso contratar mesmo assim?</summary>
+      <p>Sim. Você explica o problema com as suas palavras, eu traduzo a necessidade para a solução técnica, apresento um protótipo fácil de compreender e entrego tudo com orientações claras, sem linguagem técnica desnecessária.</p>
+    </details>
+    <details>
+      <summary>Preciso saber exatamente o que quero antes do primeiro contato?</summary>
+      <p>Não. Muitos projetos começam apenas com um problema ou uma ideia ainda pouco definida. Meu trabalho começa por compreender a necessidade, apresentar os caminhos possíveis e, somente depois, desenvolver a solução.</p>
+    </details>
+    <details>
+      <summary>Como posso saber se o resultado atenderá às minhas expectativas?</summary>
+      <p>Antes do desenvolvimento completo, você avalia e aprova um protótipo navegável do projeto. Os ajustes de apresentação e funcionamento são realizados nessa etapa, para que a entrega final corresponda ao que foi aprovado.</p>
+    </details>
+    <details>
+      <summary>E se ocorrer algum erro após a entrega?</summary>
+      <p>Todos os projetos são testados antes da entrega. A correção de eventuais bugs é definida desde o início, com prazo e condições claros na proposta.</p>
+    </details>
+    <details>
+      <summary>Quanto custa?</summary>
+      <p>O investimento depende da complexidade da solução: uma página simples tem custo menor do que um aplicativo completo, com login e sincronização. Depois de compreender a sua ideia, você recebe uma proposta detalhada, sem custos ocultos, e decide somente após avaliar o protótipo.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Tem uma ideia ou um problema que precisa ser resolvido?</p>
+    <p>Descreva a sua necessidade. Eu analiso o problema, proponho a melhor solução e desenvolvo um aplicativo, site, automação ou sistema pronto para uso.</p>
+    <a class="btn btn-solid" href="#pedido">Descrever meu projeto</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var fmt = function(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); };
+
+  /* ---- demonstrações: abrem dentro da página, sem rolar para baixo ---- */
+  var modal = document.getElementById("demo-modal");
+  var modalTitle = document.getElementById("demo-modal-title");
+  var lastFocus = null;
+  var demoTitles = {
+    app: "Aplicativos sob medida",
+    site: "Sites profissionais",
+    auto: "Automações",
+    wa: "Atendimento pelo WhatsApp",
+    sistemas: "Sistemas de controle",
+    vendas: "Páginas de vendas",
+    ia: "Inteligência artificial aplicada",
+    sobmedida: "Solução sob medida"
+  };
+  function openDemo(name){
+    var panel = document.getElementById("panel-" + name);
+    if (!panel) return;
+    document.querySelectorAll(".demo-panel").forEach(function(p){ p.classList.remove("active"); });
+    panel.classList.add("active");
+    modalTitle.textContent = demoTitles[name] || "Demonstração";
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    modal.querySelector(".modal-sheet").scrollTop = 0;
+    document.getElementById("demo-close").focus();
+  }
+  function closeDemo(){
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById("demo-close").addEventListener("click", closeDemo);
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeDemo(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !modal.hidden) closeDemo();
+  });
+  /* "Quero uma solução como esta": fecha a demonstração e preenche a solicitação */
+  document.querySelectorAll(".want-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      closeDemo();
+      var sel = document.getElementById("b-tipo");
+      sel.value = btn.dataset.brief;
+      sel.dispatchEvent(new Event("change", {bubbles:true}));
+      document.getElementById("pedido").scrollIntoView({behavior:"smooth"});
+    });
+  });
+
+  /* ---- showcase: quadros que andam devagar, arrastáveis com o dedo ---- */
+  (function(){
+    var viewport = document.getElementById("show-viewport");
+    var track = document.getElementById("show-track");
+    if (!viewport || !track) return;
+    /* duplica os quadros para o giro ser contínuo, sem emenda */
+    var originals = Array.prototype.slice.call(track.children);
+    originals.forEach(function(card){
+      var clone = card.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.setAttribute("tabindex", "-1");
+      track.appendChild(clone);
+    });
+    var setWidth = 0;
+    function measure(){
+      setWidth = 0;
+      originals.forEach(function(card){ setWidth += card.offsetWidth + 16; });
+    }
+    measure();
+    window.addEventListener("resize", measure);
+
+    var dragging = false, hovering = false, onScreen = true;
+    var startX = 0, startScroll = 0, moved = 0, resumeAt = 0, suppressClickUntil = 0;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var pos = null; /* acumula frações: alguns navegadores arredondam scrollLeft */
+    function loop(now){
+      if (!dragging && !hovering && onScreen && !reduced && now >= resumeAt && setWidth) {
+        if (pos === null) pos = viewport.scrollLeft;
+        pos += 0.45; /* movimento bem devagar */
+        if (pos >= setWidth) pos -= setWidth;
+        viewport.scrollLeft = pos;
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entries){ onScreen = entries[0].isIntersecting; })
+        .observe(viewport);
+    }
+    viewport.addEventListener("mouseenter", function(){ hovering = true; });
+    viewport.addEventListener("mouseleave", function(){ hovering = false; });
+    /* toque e roda do mouse pausam o giro; ele volta sozinho depois */
+    ["touchstart","wheel"].forEach(function(ev){
+      viewport.addEventListener(ev, function(){ pos = null; resumeAt = performance.now() + 3000; }, {passive:true});
+    });
+
+    /* arrastar com o mouse (no celular, o dedo rola nativamente) */
+    viewport.addEventListener("pointerdown", function(e){
+      if (e.pointerType !== "mouse") return;
+      dragging = true; moved = 0; pos = null;
+      startX = e.clientX; startScroll = viewport.scrollLeft;
+      viewport.classList.add("dragging");
+    });
+    window.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      var target = startScroll - dx;
+      if (setWidth) {
+        while (target >= setWidth) { target -= setWidth; startScroll -= setWidth; }
+        while (target < 0) { target += setWidth; startScroll += setWidth; }
+      }
+      viewport.scrollLeft = target;
+    }, {passive:true});
+    function endDrag(){
+      if (!dragging) return;
+      dragging = false;
+      viewport.classList.remove("dragging");
+      resumeAt = performance.now() + 3000;
+      if (moved > 8) suppressClickUntil = performance.now() + 350;
+    }
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+
+    track.addEventListener("click", function(e){
+      if (performance.now() < suppressClickUntil) return; /* foi arrasto, não toque */
+      var card = e.target.closest(".work-card");
+      if (!card) return;
+      if (card.dataset.demo) openDemo(card.dataset.demo);
+    });
+  })();
+
+  /* ---- app demo ---- */
+  var saldo = 1850;
+  var saldoEl = document.getElementById("saldo");
+  document.getElementById("app-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var desc = document.getElementById("mov-desc").value.trim() || "Gasto";
+    var valor = parseFloat(document.getElementById("mov-valor").value);
+    if (!valor || valor <= 0) { document.getElementById("mov-valor").focus(); return; }
+    saldo -= valor;
+    saldoEl.textContent = fmt(saldo);
+    var row = document.createElement("div");
+    row.className = "mov";
+    var s = document.createElement("span"); s.textContent = desc;
+    var b = document.createElement("b"); b.className = "neg"; b.textContent = "− " + fmt(valor);
+    row.appendChild(s); row.appendChild(b);
+    var movs = document.getElementById("movs");
+    movs.insertBefore(row, movs.firstChild);
+    e.target.reset();
+  });
+
+  /* ---- Corte Fino: carrossel de imagens e abertura do site completo ---- */
+  (function(){
+    var track = document.getElementById("corte-fino-shots");
+    var dots = document.querySelectorAll("#shots-dots i");
+    function shotWidth(){
+      var shot = track.querySelector(".shot");
+      return shot ? shot.offsetWidth + 14 : 320;
+    }
+    function updateDots(){
+      var index = Math.round(track.scrollLeft / shotWidth());
+      dots.forEach(function(dot, i){ dot.classList.toggle("on", i === index); });
+    }
+    document.getElementById("shots-prev").addEventListener("click", function(){
+      track.scrollBy({left: -shotWidth(), behavior: "smooth"});
+    });
+    document.getElementById("shots-next").addEventListener("click", function(){
+      track.scrollBy({left: shotWidth(), behavior: "smooth"});
+    });
+    track.addEventListener("scroll", updateDots, {passive: true});
+  })();
+
+  /* ---- automation demo ---- */
+  var runBtn = document.getElementById("run-auto");
+  var log = document.getElementById("auto-log");
+  var steps = document.querySelectorAll("#flow .flow-step");
+  var lines = [
+    "🛒 Pedido #1042 recebido: 2 itens, R$ 189,90",
+    "📋 Registrado na planilha de pedidos",
+    "📦 Estoque atualizado (restam 14 un. do item principal)",
+    "📧 Relatório do dia enviado: 23 pedidos · R$ 3.412,00 vendidos",
+    "✔ Concluído em 4 segundos — sem ninguém digitar nada."
+  ];
+  runBtn.addEventListener("click", function(){
+    runBtn.disabled = true;
+    runBtn.textContent = "Executando…";
+    log.textContent = "";
+    steps.forEach(function(s){ s.classList.remove("done","running"); });
+    var i = 0;
+    function next(){
+      if (i > 0) { steps[i-1].classList.remove("running"); steps[i-1].classList.add("done"); }
+      if (i >= steps.length) {
+        log.textContent += lines[lines.length-1];
+        runBtn.disabled = false;
+        runBtn.textContent = "▶ Executar de novo";
+        return;
+      }
+      steps[i].classList.add("running");
+      log.textContent += lines[i] + "\n";
+      i++;
+      setTimeout(next, 900);
+    }
+    next();
+  });
+
+  /* ---- whatsapp demo ---- */
+  var chat = document.getElementById("wa-chat");
+  var quick = document.getElementById("wa-quick");
+  function bubble(text, who){
+    var d = document.createElement("div");
+    d.className = "bubble " + who;
+    d.textContent = text;
+    chat.appendChild(d);
+    d.scrollIntoView({block:"nearest", behavior:"smooth"});
+  }
+  var replies = {
+    agendar: {
+      me: "Quero agendar",
+      bot: "Perfeito! ✂️ Temos horários hoje às 14:00, 16:30 e 18:00. Qual horário é melhor para você?",
+      next: [
+        {label:"Hoje às 16:30", me:"Hoje às 16:30", bot:"Agendado! ✅ Corte hoje às 16:30. Vou te lembrar 1 hora antes. Qualquer imprevisto, é só chamar aqui."},
+        {label:"Hoje às 18:00", me:"Hoje às 18:00", bot:"Agendado! ✅ Corte hoje às 18:00. Vou te lembrar 1 hora antes. Qualquer imprevisto, é só chamar aqui."}
+      ]
+    },
+    precos: {
+      me: "Ver preços",
+      bot: "Claro! Corte R$ 35 · Barba R$ 25 · Corte + barba R$ 50. Deseja que eu agende um horário para você?",
+      next: [
+        {label:"Sim, agendar", me:"Sim, agendar", bot:"Ótimo! Temos hoje às 14:00, 16:30 e 18:00. É só me dizer o horário que eu confirmo na hora. ✅"}
+      ]
+    },
+    horario: {
+      me: "Horário de funcionamento",
+      bot: "Funcionamos de segunda a sábado, das 9h às 19h. 🕘 Quer agendar um horário?",
+      next: [
+        {label:"Quero agendar", me:"Quero agendar", bot:"Perfeito! ✂️ Temos horários hoje às 14:00, 16:30 e 18:00. Qual horário é melhor para você?"}
+      ]
+    }
+  };
+  function setQuick(options){
+    quick.innerHTML = "";
+    options.forEach(function(opt){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = opt.label;
+      b.addEventListener("click", function(){
+        quick.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
+        bubble(opt.me, "me");
+        setTimeout(function(){
+          bubble(opt.bot, "bot");
+          setQuick([{label:"↺ Recomeçar conversa", me:"Oi!", bot:"Olá! 👋 Sou o assistente da Corte Fino. Como posso ajudar você hoje?", restart:true}]);
+        }, 700);
+      });
+      quick.appendChild(b);
+    });
+  }
+  quick.querySelectorAll("button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var r = replies[btn.dataset.wa];
+      quick.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
+      bubble(r.me, "me");
+      setTimeout(function(){ bubble(r.bot, "bot"); setQuick(r.next); }, 700);
+    });
+  });
+
+  /* ---- sistemas demo: estoque ---- */
+  var stock = [
+    {name:"Camiseta básica", price:39.9, qty:24},
+    {name:"Calça jeans", price:119.9, qty:8},
+    {name:"Tênis corrida", price:249.9, qty:3},
+    {name:"Boné aba reta", price:49.9, qty:15}
+  ];
+  var stockList = document.getElementById("stock-list");
+  function renderStock(){
+    stockList.innerHTML = "";
+    var total = 0, value = 0;
+    stock.forEach(function(item, i){
+      total += item.qty; value += item.qty * item.price;
+      var row = document.createElement("div");
+      row.className = "stock-row";
+      var low = item.qty <= 5;
+      row.innerHTML = '<span class="info"><b></b><small></small></span>' +
+        '<span class="qty"><button type="button" aria-label="Tirar um">−</button>' +
+        '<output></output><button type="button" aria-label="Adicionar um">+</button></span>';
+      row.querySelector("b").textContent = item.name;
+      var small = row.querySelector("small");
+      small.textContent = fmt(item.price) + " un." + (low ? " · ⚠ acabando!" : "");
+      if (low) small.className = "low";
+      row.querySelector("output").textContent = item.qty;
+      var btns = row.querySelectorAll("button");
+      btns[0].addEventListener("click", function(){ if (item.qty > 0) item.qty--; renderStock(); });
+      btns[1].addEventListener("click", function(){ item.qty++; renderStock(); });
+      stockList.appendChild(row);
+    });
+    document.getElementById("stock-total").textContent = total;
+    document.getElementById("stock-value").textContent = fmt(value);
+  }
+  renderStock();
+
+  /* ---- vendas demo ---- */
+  document.getElementById("sales-buy").addEventListener("click", function(){
+    var ok = document.getElementById("sales-ok");
+    ok.style.display = "block";
+    ok.textContent = "✅ Pedido recebido! Em um projeto real, o cliente seria direcionado ao seu WhatsApp ou ao pagamento online.";
+  });
+
+  /* ---- IA demo ---- */
+  var iaTexts = {
+    legenda: "Sextou com cheiro de comida caseira! 🍲\n\nNosso cardápio da semana já está no ar: 10 marmitas fresquinhas, entregues na sua porta, por menos do que um lanche por dia.\n\nChama no WhatsApp e garante a sua antes que acabe. 👇",
+    resposta: "Olá! Obrigado pela mensagem e desculpe a demora. 🙏\n\nSeu pedido já está sendo preparado e sai para entrega hoje às 18h. Qualquer dúvida, estou por aqui!",
+    ideias: "3 ideias rápidas para vender mais esta semana:\n\n1. Combo do dia com desconto só no WhatsApp\n2. Post mostrando os bastidores do preparo\n3. Mensagem para clientes antigos com uma oferta de volta"
+  };
+  document.querySelectorAll("#ia-opts button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.getElementById("ia-out").textContent = iaTexts[btn.dataset.ia];
+    });
+  });
+
+  /* ---- sob medida demo ---- */
+  var ideaArea = "meu negócio", ideaNeed = "organizar tudo num lugar só";
+  function renderIdea(){
+    document.getElementById("idea-out").innerHTML =
+      "<h4>Sua solução sob medida</h4>" +
+      "<p>Um aplicativo para <b></b>, feito para <b></b> — desenhado a partir da sua rotina, não de um modelo pronto.</p>" +
+      "<ul><li>Protótipo navegável para aprovação antes do desenvolvimento</li>" +
+      "<li>Desenvolvido conforme a sua rotina e as suas necessidades</li>" +
+      "<li>Testado e entregue com orientações claras de uso</li></ul>";
+    var bs = document.querySelectorAll("#idea-out b");
+    bs[0].textContent = ideaArea;
+    bs[1].textContent = ideaNeed;
+  }
+  function chipGroup(id, set){
+    document.querySelectorAll("#" + id + " .chip").forEach(function(chip){
+      chip.addEventListener("click", function(){
+        document.querySelectorAll("#" + id + " .chip").forEach(function(c){ c.classList.remove("on"); });
+        chip.classList.add("on");
+        set(chip);
+        renderIdea();
+      });
+    });
+  }
+  chipGroup("idea-area", function(c){ ideaArea = c.dataset.area; });
+  chipGroup("idea-need", function(c){ ideaNeed = c.dataset.need; });
+  renderIdea();
+
+  /* ---- briefing generator ---- */
+  var out = document.getElementById("brief-out");
+  function buildBrief(){
+    var tipo = document.getElementById("b-tipo").value;
+    var problema = document.getElementById("b-problema").value.trim();
+    var quem = document.getElementById("b-quem").value;
+    var prazo = document.getElementById("b-prazo").value;
+    out.textContent =
+      "Olá! Vi seu portfólio e gostaria de solicitar uma proposta.\n\n" +
+      "• Tipo de solução: " + tipo + "\n" +
+      "• Problema ou ideia: " + (problema || "(vou explicar na conversa)") + "\n" +
+      "• Finalidade: " + quem.replace(/^Para /,"").toLowerCase() + "\n" +
+      "• Prazo: " + prazo.toLowerCase() + "\n\n" +
+      "Você pode me ajudar a transformar essa necessidade em uma solução?";
+  }
+  ["b-tipo","b-problema","b-quem","b-prazo"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", buildBrief);
+    document.getElementById(id).addEventListener("change", buildBrief);
+  });
+  buildBrief();
+  document.getElementById("copy-brief").addEventListener("click", function(){
+    var btn = this;
+    function done(){ btn.textContent = "✅ Solicitação copiada!"; setTimeout(function(){ btn.textContent = "Copiar solicitação"; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.textContent).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = out.textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch(e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
